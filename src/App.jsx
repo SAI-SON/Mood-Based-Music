@@ -8,16 +8,17 @@ import Recommendations from './pages/Recommendations';
 import Favorites from './pages/Favorites';
 import {
   fetchPopularArtists,
-  fetchSongsByMood,
+  fetchSongsByMoodAndLanguage,
   fetchTrendingSongs,
   searchSongs,
 } from './services/api';
-import { MOOD_OPTIONS, suggestMoodFromText } from './utils/moodMapping';
+import { MOOD_OPTIONS, MUSIC_LANGUAGES, suggestMoodFromText } from './utils/moodMapping';
 import { getMoodLabel, getTranslation, SUPPORTED_LANGUAGES } from './utils/i18n';
 
 const FAVORITES_STORAGE_KEY = 'moodify_favorites';
 const ANALYTICS_STORAGE_KEY = 'moodify_mood_analytics';
 const LANGUAGE_STORAGE_KEY = 'moodify_language';
+const MUSIC_LANGUAGE_STORAGE_KEY = 'moodify_music_language';
 
 function AppShell() {
   const location = useLocation();
@@ -29,6 +30,10 @@ function AppShell() {
     return 'en';
   });
   const [selectedMood, setSelectedMood] = useState(null);
+  const [musicLanguage, setMusicLanguage] = useState(() => {
+    const saved = localStorage.getItem(MUSIC_LANGUAGE_STORAGE_KEY);
+    return saved && MUSIC_LANGUAGES.includes(saved) ? saved : 'tamil';
+  });
   const [recommendations, setRecommendations] = useState([]);
   const [trendingSongs, setTrendingSongs] = useState([]);
   const [popularArtists, setPopularArtists] = useState([]);
@@ -53,6 +58,10 @@ function AppShell() {
   useEffect(() => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   }, [language]);
+
+  useEffect(() => {
+    localStorage.setItem(MUSIC_LANGUAGE_STORAGE_KEY, musicLanguage);
+  }, [musicLanguage]);
 
   useEffect(() => {
     localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
@@ -97,7 +106,7 @@ function AppShell() {
     setError('');
 
     try {
-      const songs = await fetchSongsByMood(moodId);
+      const songs = await fetchSongsByMoodAndLanguage(moodId, musicLanguage);
       setRecommendations(songs);
       incrementMoodAnalytics(moodId);
     } catch (err) {
@@ -107,6 +116,27 @@ function AppShell() {
       setIsLoadingRecommendations(false);
     }
   };
+
+  useEffect(() => {
+    if (!selectedMood) return;
+
+    const refreshRecommendations = async () => {
+      setIsLoadingRecommendations(true);
+      setSearchResults([]);
+      setError('');
+      try {
+        const songs = await fetchSongsByMoodAndLanguage(selectedMood.id, musicLanguage);
+        setRecommendations(songs);
+      } catch (err) {
+        setRecommendations([]);
+        setError(err.message || 'Could not fetch recommendations.');
+      } finally {
+        setIsLoadingRecommendations(false);
+      }
+    };
+
+    refreshRecommendations();
+  }, [musicLanguage, selectedMood]);
 
   const handleSearch = async (term) => {
     if (!term.trim()) {
@@ -138,6 +168,7 @@ function AppShell() {
   };
 
   const isFavorite = (songId) => favorites.some((song) => song.id === songId);
+  const relatedMusicLanguages = MUSIC_LANGUAGES.filter((item) => item !== musicLanguage);
   const t = getTranslation(language);
 
   return (
@@ -169,6 +200,9 @@ function AppShell() {
                 error={error}
                 t={t}
                 getMoodLabel={(moodId) => getMoodLabel(moodId, language)}
+                musicLanguage={musicLanguage}
+                onMusicLanguageChange={setMusicLanguage}
+                musicLanguageOptions={MUSIC_LANGUAGES}
               />
             }
           />
@@ -187,6 +221,8 @@ function AppShell() {
                 error={error}
                 t={t}
                 getMoodLabel={(moodId) => getMoodLabel(moodId, language)}
+                selectedMusicLanguage={musicLanguage}
+                relatedMusicLanguages={relatedMusicLanguages}
               />
             }
           />

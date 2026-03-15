@@ -14,6 +14,8 @@ export default function Recommendations({
   error,
   t,
   getMoodLabel,
+  selectedMusicLanguage,
+  relatedMusicLanguages,
 }) {
   return (
     <motion.main
@@ -29,6 +31,13 @@ export default function Recommendations({
             ? t.showingMoodTracks(getMoodLabel(selectedMood.id))
             : t.chooseMoodOrSearch}
         </p>
+        <p className="mt-1 text-sm text-cyan-200/80">{t.recommendationsLanguageNote}</p>
+        {selectedMusicLanguage && (
+          <p className="mt-2 text-xs text-cyan-100/90">
+            {t.selectedMusicLanguage}: {selectedMusicLanguage} | {t.relatedLanguagesLabel}:{' '}
+            {relatedMusicLanguages.join(', ')}
+          </p>
+        )}
       </section>
 
       <SearchBar onSearch={onSearch} isSearching={isSearching} t={t} />

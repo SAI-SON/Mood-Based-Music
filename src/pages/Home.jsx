@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import MoodSelector from '../components/MoodSelector';
+import LanguageSelector from '../components/LanguageSelector';
 import SongCard from '../components/SongCard';
 import MoodAnalytics from '../components/MoodAnalytics';
 import { getMoodById } from '../utils/moodMapping';
@@ -20,6 +21,9 @@ export default function Home({
   error,
   t,
   getMoodLabel,
+  musicLanguage,
+  onMusicLanguageChange,
+  musicLanguageOptions,
 }) {
   const navigate = useNavigate();
   const [moodText, setMoodText] = useState('');
@@ -53,14 +57,27 @@ export default function Home({
           {t.heroDesc}
         </p>
         {selectedMood && (
-          <p className="mt-5 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white">
-            {t.currentMood}: {selectedMood.emoji} {getMoodLabel(selectedMood.id)}
-          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white">
+              {t.currentMood}: {selectedMood.emoji} {getMoodLabel(selectedMood.id)}
+            </p>
+            <p className="inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100">
+              {t.selectedMusicLanguage}: {musicLanguage}
+            </p>
+          </div>
         )}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <MoodSelector selectedMood={selectedMood} onSelectMood={handleMoodClick} t={t} getMoodLabel={getMoodLabel} />
+        <div className="flex flex-col gap-6">
+          <LanguageSelector
+            selectedLanguage={musicLanguage}
+            onSelectLanguage={onMusicLanguageChange}
+            languageOptions={musicLanguageOptions}
+            t={t}
+          />
+          <MoodSelector selectedMood={selectedMood} onSelectMood={handleMoodClick} t={t} getMoodLabel={getMoodLabel} />
+        </div>
 
         <section className="rounded-3xl border border-white/10 bg-black/35 p-6 backdrop-blur-xl">
           <h2 className="mb-2 text-2xl font-bold text-white">{t.aiSuggestionTitle}</h2>

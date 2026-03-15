@@ -9,6 +9,11 @@ const BASE_TRANSLATIONS = {
 		'Pick your vibe and Moodify fetches matching tracks from a real music API with ready-to-play previews.',
 	currentMood: 'Current mood',
 	selectMood: 'Select your mood',
+	musicLanguageTitle: 'Select music language',
+	musicLanguageDesc:
+		'Choose your preferred language. Recommendations blend selected mood, related moods, and related languages.',
+	selectedMusicLanguage: 'Music language',
+	relatedLanguagesLabel: 'Related languages',
 	aiSuggestionTitle: 'AI mood suggestion',
 	aiSuggestionDesc: 'Describe how you feel and get a mood recommendation.',
 	aiSuggestionPlaceholder: 'Example: I need calm music to focus while coding tonight',
@@ -19,6 +24,8 @@ const BASE_TRANSLATIONS = {
 	loadingTrending: 'Loading trending tracks...',
 	recommendationsTitle: 'Music Recommendations',
 	showingMoodTracks: (moodLabel) => `Showing ${moodLabel.toLowerCase()} tracks.`,
+	recommendationsLanguageNote:
+		'Tamil-first recommendations blended with related songs from nearby moods and related languages.',
 	chooseMoodOrSearch: 'Choose a mood from Home or search tracks below.',
 	loadingRecommendations: 'Loading recommendations...',
 	noSongsFound: 'No songs found yet. Pick a mood on Home or use search.',
@@ -49,6 +56,11 @@ const HINDI_TRANSLATIONS = {
 	heroDesc: 'अपना वाइब चुनें और Moodify असली म्यूजिक API से मैचिंग गाने लाता है।',
 	currentMood: 'वर्तमान मूड',
 	selectMood: 'अपना मूड चुनें',
+	musicLanguageTitle: 'संगीत भाषा चुनें',
+	musicLanguageDesc:
+		'अपनी पसंदीदा भाषा चुनें। सुझाव चयनित मूड, संबंधित मूड और संबंधित भाषाओं का मिश्रण हैं।',
+	selectedMusicLanguage: 'संगीत भाषा',
+	relatedLanguagesLabel: 'संबंधित भाषाएं',
 	aiSuggestionTitle: 'AI मूड सुझाव',
 	aiSuggestionDesc: 'आप कैसा महसूस कर रहे हैं लिखें और मूड सुझाव पाएं।',
 	aiSuggestionPlaceholder: 'उदाहरण: आज रात कोडिंग के लिए शांत संगीत चाहिए',
@@ -59,6 +71,8 @@ const HINDI_TRANSLATIONS = {
 	loadingTrending: 'ट्रेंडिंग गाने लोड हो रहे हैं...',
 	recommendationsTitle: 'म्यूजिक सुझाव',
 	showingMoodTracks: (moodLabel) => `${moodLabel.toLowerCase()} ट्रैक्स दिखाए जा रहे हैं।`,
+	recommendationsLanguageNote:
+		'तमिल प्राथमिकता के साथ संबंधित मूड और संबंधित भाषाओं के गानों का मिश्रण।',
 	chooseMoodOrSearch: 'होम से मूड चुनें या नीचे खोजें।',
 	loadingRecommendations: 'सुझाव लोड हो रहे हैं...',
 	noSongsFound: 'अभी कोई गाने नहीं मिले। होम से मूड चुनें या खोज करें।',
